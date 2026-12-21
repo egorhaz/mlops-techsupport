@@ -1,0 +1,107 @@
+name: MLOps CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Initialize Model Registry
+        run: python -m pipeline.bootstrap
+
+      - name: Run tests
+        run: python -m pytest tests/ -v
+
+      - name: Build Docker image
+        run: docker build -t support-ticket-api .
+
+      - name: Run Docker container
+        run: |
+          docker run -d --name support-ticket-api \
+            -p 8000:8000 \
+            -v "$PWD:$PWD" \
+            -e MLFLOW_TRACKING_URI="sqlite:///$PWD/mlflow.db" \
+            -e MLFLOW_REGISTRY_URI="sqlite:///$PWD/mlflow.db" \
+            support-ticket-api
+
+      - name: Docker smoke test
+        run: |
+          curl --fail --retry 30 --retry-delay 2 --retry-connrefused http://localhost:8000/health
+          curl --fail http://localhost:8000/version
+          curl --fail -X POST http://localhost:8000/predict \
+            -H 'Content-Type: application/json' \
+            -d '{"text":"Не могу войти в личный кабинет"}'
+
+      - name: Container logs
+        if: always()
+        run: docker logs support-ticket-api || true
+
+      - name: Stop Docker container
+        if: always()
+        run: docker rm -f support-ticket-api || true
+
+  airflow:
+    runs-on: ubuntu-latest
+
+    env:
+      AIRFLOW_HOME: /tmp/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install Airflow
+        run: |
+          python -m venv /tmp/airflow-env
+          /tmp/airflow-env/bin/pip install "apache-airflow==3.1.0" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.1.0/constraints-3.13.txt"
+
+      - name: Install project dependencies
+        run: pip install -r requirements.txt
+
+      - name: Initialize Airflow
+        run: |
+          echo "PROJECT_DIR=$PWD" >> "$GITHUB_ENV"
+          echo "AIRFLOW__CORE__DAGS_FOLDER=$PWD/dags" >> "$GITHUB_ENV"
+          /tmp/airflow-env/bin/airflow db migrate
+
+      - name: Initialize Model Registry
+        run: python -m pipeline.bootstrap
+
+      - name: Successful DAG run
+        run: |
+          /tmp/airflow-env/bin/airflow dags test support_ticket_mlops --conf '{"model_name":"candidate"}'
+
+      - name: Blocked DAG run
+        run: |
+          if /tmp/airflow-env/bin/airflow dags test support_ticket_mlops --conf '{"model_name":"degraded"}'; then
+            echo "ERROR: degraded model was not blocked"
+            exit 1
+          fi
+
+      - name: Repeat DAG run
+        run: |
+          /tmp/airflow-env/bin/airflow dags test support_ticket_mlops --conf '{"model_name":"candidate"}'

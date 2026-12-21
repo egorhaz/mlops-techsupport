@@ -1,0 +1,11 @@
+{
+    "version": "v1",
+    "model": "MultinomialNB",
+    "preprocessing_version": "v1",
+    "ngram_range": [
+        1,
+        1
+    ],
+    "alpha": 1.0,
+    "seed": 42
+}

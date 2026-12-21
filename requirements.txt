@@ -1,0 +1,11 @@
+pandas==2.2.3
+numpy==2.4.6
+scikit-learn==1.6.1
+mlflow==3.19.0
+fastapi==0.168.1
+uvicorn==0.58.0
+pytest==9.2.0
+joblib==1.6.0
+pydantic==2.14.4
+httpx==0.29.0
+packaging==26.4

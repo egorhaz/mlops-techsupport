@@ -1,0 +1,16 @@
+id,text,expected,category,prediction,correct
+1,Не получается зайти в свой профиль,account,normal,account,True
+2,Хочу поменять пароль от личного кабинета,account,normal,account,True
+3,С карты сняли деньги два раза,payment,normal,account,False
+4,Не поступил возврат за подписку,payment,normal,account,False
+5,При открытии приложения появляется ошибка,technical,normal,account,False
+6,Страница сайта очень долго загружается,technical,normal,account,False
+7,Заметил подозрительный вход в аккаунт,security,normal,account,False
+8,Мне прислали фишинговую ссылку,security,normal,account,False
+9,Подскажите адрес вашего офиса,other,normal,account,False
+10,Хочу узнать о вакансиях компании,other,normal,account,False
+11,Не могу войти после самостоятельной смены пароля,account,boundary,account,True
+12,"Приложение работает, но деньги за подписку списали повторно",payment,boundary,account,False
+13,После авторизации приложение зависает,technical,boundary,account,False
+14,Кто-то поменял мой пароль без разрешения,security,boundary,account,False
+15,Хочу предложить новую функцию для приложения,other,boundary,account,False
