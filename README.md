@@ -203,3 +203,5 @@ F1-macro = 1.0 не гарантирует аналогичное качеств
 История запусков доступна в разделе [GitHub Actions](https://github.com/egorhaz/mlops-techsupport/actions).
 
 Для повторного запуска необходимо выбрать MLOps CI → Run workflow → main. Проверки выполняются автоматически, без GPU и платных API.
+
+Скриншоты успешных логов можно найти в папке artifacts под именами ci_success-1 и ci_success-2
