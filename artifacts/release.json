@@ -1,0 +1,70 @@
+{
+  "project": "support-ticket-mlops",
+  "experiment_id": "1",
+  "model_name": "support-ticket-classifier",
+  "python_version": "3.13.18",
+  "seed": 42,
+  "quality_metric": "f1_macro",
+  "quality_threshold": 0.8,
+  "train_sha256": "aa13e631cda99c5c2ab3915bb8fcb89fa501f57fa3c2ba01e3e427a7ca4b1546",
+  "eval_sha256": "6d445fe5b5c3504ed4ecabae4b31a07ed32621f64a0df0e1bee730d63ad47fe9",
+  "models": {
+    "champion": {
+      "registry_version": "1",
+      "run_id": "723357ffa04749738a806de9c78d7cce",
+      "metrics": {
+        "accuracy": 0.9333333333333333,
+        "precision_macro": 0.95,
+        "recall_macro": 0.9333333333333332,
+        "f1_macro": 0.9314285714285713
+      },
+      "config": {
+        "version": "v1",
+        "model": "MultinomialNB",
+        "preprocessing_version": "v1",
+        "ngram_range": [
+          1,
+          1
+        ],
+        "alpha": 1.0,
+        "seed": 42
+      }
+    },
+    "challenger": {
+      "registry_version": "5",
+      "run_id": "01e8a2f3f33c450998d651d2bf2e2892",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0
+      },
+      "config": {
+        "version": "v3",
+        "model": "LogisticRegression",
+        "preprocessing_version": "v2",
+        "ngram_range": [
+          3,
+          5
+        ],
+        "C": 10.0,
+        "max_iter": 1000,
+        "seed": 42,
+        "analyzer": "char_wb"
+      }
+    }
+  },
+  "dependencies": [
+    "pandas==2.2.3",
+    "numpy==2.4.6",
+    "scikit-learn==1.6.1",
+    "mlflow==3.19.0",
+    "fastapi==0.168.1",
+    "uvicorn==0.58.0",
+    "pytest==9.2.0",
+    "joblib==1.6.0",
+    "pydantic==2.14.4",
+    "httpx==0.29.0",
+    "packaging==26.4"
+  ]
+}

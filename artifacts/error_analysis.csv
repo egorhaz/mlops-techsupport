@@ -1,0 +1,3 @@
+id,text,expected,category,baseline_prediction,candidate_prediction,prediction,model
+9,Подскажите адрес вашего офиса,other,normal,account,account,account,baseline
+9,Подскажите адрес вашего офиса,other,normal,account,account,account,candidate
