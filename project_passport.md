@@ -182,6 +182,6 @@ alias champion в MLflow Model Registry.
 - Docker smoke-test: успешно.
 - Airflow DAG: support_ticket_mlops.
 - Задание Airflow в CI: успешно.
-- Подтверждающие скриншоты и журналы выполнения находятся в директории artifacts/.
+- Подтверждающие скриншоты выполнения находятся в директории artifacts/.
 - Репозиторий: https://github.com/egorhaz/mlops-techsupport
 - CI: https://github.com/egorhaz/mlops-techsupport/actions
