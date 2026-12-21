@@ -197,7 +197,7 @@ F1-macro = 1.0 не гарантирует аналогичное качеств
 
 - [Логи тестирования и Docker](artifacts/ci_test.log)
 
-Подтверждающие скриншоты успешности логов лежат в папке artifacts
+Подтверждающие материалы (скриншоты успешности выполнения логов и сами логи) лежат в папке artifacts
 - [Логи Airflow](artifacts/ci_airflow.log)
 
 История запусков доступна в разделе [GitHub Actions](https://github.com/egorhaz/mlops-techsupport/actions).
