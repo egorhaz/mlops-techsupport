@@ -172,3 +172,16 @@ alias champion в MLflow Model Registry.
 
 Для дальнейшего развития необходимы независимая
 тестовая выборка и обратная связь сотрудников поддержки.
+
+**Результаты интеграционного тестирования**
+
+- Дата проверки: 21.12.2026.
+- CI: GitHub Actions, MLOps CI, запуск №24 — успешно.
+- Автоматические тесты: 18 из 18 успешно.
+- Docker-образ: support-ticket-api:latest.
+- Docker smoke-test: успешно.
+- Airflow DAG: support_ticket_mlops.
+- Задание Airflow в CI: успешно.
+- Подтверждающие скриншоты и журналы выполнения находятся в директории artifacts/.
+- Репозиторий: https://github.com/egorhaz/mlops-techsupport
+- CI: https://github.com/egorhaz/mlops-techsupport/actions
