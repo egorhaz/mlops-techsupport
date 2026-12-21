@@ -1,6 +1,0 @@
-{
-    "metric": "f1_macro",
-    "threshold": 0.8,
-    "max_text_length": 2000,
-    "eval_version": "v1"
-}
