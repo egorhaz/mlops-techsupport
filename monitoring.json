@@ -1,7 +1,0 @@
-{
-    "window_size": 1000,
-    "min_requests": 10,
-    "max_p95_latency_ms": 100,
-    "max_error_rate": 0.2,
-    "max_server_error_rate": 0.05
-}
